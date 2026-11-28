@@ -43,8 +43,7 @@ function renderTaskList(tasks, projects, hasTasks) {
 
     container.replaceChildren();
 
-    // --- EMPTY STATE ---
-
+    // EMPTY STATE
     if (tasks.length === 0) {
         const row = document.createElement("tr");
         const cell = document.createElement("td");
@@ -71,8 +70,7 @@ function renderTaskList(tasks, projects, hasTasks) {
         return;
     }
 
-    // --- RENDER TASK ROWS ---
-
+    // RENDER TASK ROWS
     tasks.forEach(task => {
         const project = projects.find(
             item => item.id === task.projectId
@@ -84,8 +82,27 @@ function renderTaskList(tasks, projects, hasTasks) {
     });
 }
 
+// GROUP TASKS BY STATUS
+function groupTasksByStatus(tasks) {
+    const groups = {
+        "todo": [],
+        "in-progress": [],
+        "done": []
+    };
+
+    tasks.forEach(task => {
+        if (Object.hasOwn(groups, task.status)) {
+            groups[task.status].push(task);
+        }
+    });
+
+    return groups;
+}
+
 // RENDER KANBAN BOARD
 function renderKanbanBoard(tasks, projects) {
+    const groupedTasks = groupTasksByStatus(tasks);
+
     const columns = [
         {
             status: "todo",
@@ -106,23 +123,37 @@ function renderKanbanBoard(tasks, projects) {
 
     columns.forEach(column => {
         const container = document.getElementById(column.containerId);
+        const columnTasks = groupedTasks[column.status];
 
-        const filteredTasks = tasks.filter(
-            task => task.status === column.status
-        );
+        container.replaceChildren();
 
-        container.replaceChildren(
-            ...filteredTasks.map(task => {
-                const project = projects.find(
-                    item => item.id === task.projectId
-                );
-
-                return KanbanCard(task, project?.name);
-            })
-        );
-
+        // UPDATE COLUMN COUNT
         document.getElementById(column.countId).textContent =
-            filteredTasks.length;
+            columnTasks.length;
+
+        // EMPTY COLUMN STATE
+        if (columnTasks.length === 0) {
+            container.appendChild(
+                EmptyStateUI.render({
+                    icon: "bi-inbox",
+                    title: "No tasks",
+                    description: "No matching tasks in this column."
+                })
+            );
+
+            return;
+        }
+
+        // RENDER KANBAN CARDS
+        columnTasks.forEach(task => {
+            const project = projects.find(
+                item => item.id === task.projectId
+            );
+
+            container.appendChild(
+                KanbanCard(task, project?.name)
+            );
+        });
     });
 }
 
@@ -137,18 +168,25 @@ function initTaskViews() {
     function switchView(view) {
         const isList = view === "list";
 
+        // Toggle view visibility
         listView.classList.toggle("d-none", !isList);
         kanbanView.classList.toggle("d-none", isList);
 
+        // Update active buttons
         listBtn.classList.toggle("active", isList);
         kanbanBtn.classList.toggle("active", !isList);
 
+        // Update accessibility attributes
         listBtn.setAttribute("aria-pressed", String(isList));
         kanbanBtn.setAttribute("aria-pressed", String(!isList));
     }
 
+    // EVENT LISTENERS
     listBtn.onclick = () => switchView("list");
     kanbanBtn.onclick = () => switchView("kanban");
+
+    // DEFAULT VIEW
+    switchView("list");
 }
 
 // PROJECT OPTIONS
@@ -317,6 +355,34 @@ async function deleteTask(task) {
     }
 }
 
+// UPDATE TASK STATUS
+function updateTaskStatus(task, status) {
+    if (task.status === status) return;
+
+    try {
+        const result = TaskService.update(task.id, { status });
+
+        if (!result.success) {
+            renderTasks();
+            ToastUI.error("Failed to update task status.");
+            return;
+        }
+
+        renderTasks();
+
+        ToastUI.success("Task status updated successfully.");
+
+    } catch (error) {
+        console.error(error);
+
+        renderTasks();
+
+        ToastUI.error(
+            error.message || "Failed to update task status."
+        );
+    }
+}
+
 // TASK ACTIONS
 function initTaskActions() {
     const page = document.getElementById("tasks-page");
@@ -325,7 +391,7 @@ function initTaskActions() {
         openTaskModal("create");
 
     page.onclick = async event => {
-        const button = event.target.closest("[data-action]");
+        const button = event.target.closest("button[data-action]");
 
         if (!button) return;
 
@@ -380,6 +446,30 @@ function initTaskFilters() {
     priority.addEventListener("change", renderTasks);
 }
 
+// INITIALIZE KANBAN ACTIONS
+function initKanbanActions() {
+    const board = document.getElementById("taskKanbanView");
+
+    board.addEventListener("change", event => {
+        const select = event.target.closest(
+            '[data-action="change-status"]'
+        );
+
+        if (!select) return;
+
+        const id = select.closest("[data-id]")?.dataset.id;
+        const task = TaskService.getById(id);
+
+        if (!task) {
+            ToastUI.error("Task not found.");
+            renderTasks();
+            return;
+        }
+
+        updateTaskStatus(task, select.value);
+    });
+}
+
 // INITIALIZE TASKS PAGE
 export function initTasks() {
     loadProjectFilter();
@@ -387,4 +477,5 @@ export function initTasks() {
     initTaskViews();
     initTaskActions();
     initTaskFilters();
+    initKanbanActions();
 }

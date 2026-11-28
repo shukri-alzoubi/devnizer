@@ -34,6 +34,23 @@ export function KanbanCard(task, projectName = "") {
 
         </div>
 
+        <!-- TASK STATUS CONTROL -->
+        <div class="px-3 pb-3">
+            <label class="form-label small text-body-secondary">
+                Change Status
+            </label>
+
+            <select class="form-select form-select-sm kanban-status-select"
+                data-action="change-status"
+                aria-label="Change task status">
+
+                <option value="todo">To Do</option>
+                <option value="in-progress">In Progress</option>
+                <option value="done">Done</option>
+
+            </select>
+        </div>
+
         <!-- TASK ACTIONS -->
         <div class="card-footer bg-body d-flex justify-content-end gap-2">
 
@@ -72,5 +89,6 @@ export function KanbanCard(task, projectName = "") {
     element.querySelector(".kanban-task-date").textContent =
         task.dueDate != null ? formatDate(task.dueDate) : "No due date";
 
+    element.querySelector(".kanban-status-select").value = task.status;
     return element;
 }
