@@ -3,6 +3,7 @@ import { AppRoutes } from "../js/app.routes.js";
 import { loadPage } from "./page.helper.js";
 import { initProjects } from "../js/projects.controller.js";
 import { initTasks } from "../js/tasks.controller.js";
+import { initDashboard } from "../js/dashboard.controller.js";
 
 // GET CURRENT ROUTE
 export function getCurrentRoute() {
@@ -48,6 +49,7 @@ export async function navigate() {
 
     if (!loaded) return;
 
+    if (page === "dashboard") initDashboard();
     if (page === "projects") initProjects();
     if (page === "tasks") initTasks();
 }
