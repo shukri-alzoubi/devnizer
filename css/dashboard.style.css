@@ -14,6 +14,7 @@
 #dashboard-page .card {
     border-radius: var(--app-border-radius);
     box-shadow: var(--bs-box-shadow-sm);
+    overflow: hidden;
 }
 
 #dashboard-page .card-body {

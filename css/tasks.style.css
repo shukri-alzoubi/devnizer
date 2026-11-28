@@ -78,7 +78,7 @@
 
 /* --- TASK ACTIONS --- */
 
-#tasks-page [data-action] {
+#tasks-page button[data-action] {
     width: 34px;
     height: 34px;
     display: inline-flex;
@@ -100,6 +100,7 @@
     min-height: 440px;
     border-radius: var(--app-border-radius);
     background-color: var(--bs-tertiary-bg);
+    overflow: hidden;
 }
 
 .kanban-column>.card-header {
@@ -122,6 +123,8 @@
     background-color: var(--bs-body-bg);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
     transition: box-shadow 0.2s ease;
+    margin-bottom: 8px;
+    overflow: hidden;
 }
 
 .kanban-card:hover {
@@ -154,6 +157,13 @@
 
 .kanban-card>.card-footer {
     padding: 10px 12px;
+}
+
+/* --- KANBAN STATUS CONTROL --- */
+
+.kanban-status-select {
+    font-size: 0.8125rem;
+    min-height: 34px;
 }
 
 /* --- TASK MODAL --- */
