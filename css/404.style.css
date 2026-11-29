@@ -1,0 +1,19 @@
+/* --- NOT FOUND PAGE --- */
+
+.not-found-icon {
+    font-size: 3.5rem;
+    color: var(--bs-secondary-color);
+    margin-bottom: 16px;
+}
+
+.not-found-code {
+    font-size: clamp(4rem, 10vw, 7rem);
+    font-weight: 700;
+    color: var(--bs-primary);
+    line-height: 1;
+    margin-bottom: 16px;
+}
+
+#not-found-page p {
+    font-size: 0.9375rem;
+}

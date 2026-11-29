@@ -10,5 +10,9 @@ export const AppRoutes = {
     tasks: {
         title: "Tasks",
         path: "./pages/tasks.page.html"
+    },
+    "404": {
+        title: "Page Not Found",
+        path: "./pages/404.page.html"
     }
 };
