@@ -10,7 +10,17 @@ export function getCurrentRoute() {
 
     const hash = window.location.hash.slice(1);
 
-    return Object.hasOwn(AppRoutes, hash) ? hash : AppConfig.defaultPage
+    // Default fallback
+    if (!hash) {
+        return AppConfig.defaultPage;
+    }
+
+    // Invalid route fallback
+    if (!Object.hasOwn(AppRoutes, hash)) {
+        return AppConfig.notFoundPage;
+    }
+
+    return hash;
 }
 
 // UPDATE ACTIVE LINKS
@@ -38,7 +48,8 @@ export async function navigate() {
     const page = getCurrentRoute();
     const route = AppRoutes[page];
 
-    if (window.location.hash !== `#${page}`) {
+    // Normalize empty routes only
+    if (!window.location.hash) {
         history.replaceState(null, "", `#${page}`);
     }
 

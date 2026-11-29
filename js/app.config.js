@@ -3,5 +3,6 @@ export const AppConfig = {
     name: "Devnizer",
     version: "1.0.0",
     description: "A Developer Task Manager",
-    defaultPage: "dashboard"
+    defaultPage: "dashboard",
+    notFoundPage: "404"
 };
