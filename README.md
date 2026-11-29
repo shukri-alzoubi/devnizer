@@ -12,11 +12,11 @@ A Developer Task Manager designed to help developers organize projects, manage t
 | Application Type | Single Page Application (SPA) |
 | Data Storage | localStorage |
 | Hosting | GitHub Pages |
-| Status | Ready for Deployment |
+| Status | Completed & Deployed |
 
 ## Live Demo
 
-Deployment on GitHub Pages is pending.
+[Launch Devnizer](https://shukri-alzoubi.github.io/devnizer/)
 
 ## Features
 
@@ -254,9 +254,17 @@ For additional information, see the [Testing Report](./docs/testing.docs.md).
 
 ## Deployment
 
-Devnizer is designed to be deployed as a static web application using GitHub Pages.
+Devnizer is deployed as a static web application using GitHub Pages.
 
-The application does not require a backend server, external database, or build process.
+- Hosting: GitHub Pages
+- Source Branch: main
+- Source Directory: / (root)
+- Version: 1.0.0
+
+[Live Application](https://shukri-alzoubi.github.io/devnizer/)
+
+No backend server, external database, package installation,
+or build process is required.
 
 ## Project Documentation
 
